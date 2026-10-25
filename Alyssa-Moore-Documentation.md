@@ -1,6 +1,7 @@
 Alyssa Moore. 
 
 Task for Sprint 1 - Create the actual board
+10/23/26
 
 My original plan was to use Tkinter in python to create the board since this is what I was the most familiar with. 
 Challenges: Quick refresh on Tkinter, figuring out how to click on the pixels. 
@@ -21,3 +22,7 @@ Everything inside webpage
 
 Python functions including Flask
 <img width="835" height="465" alt="image" src="https://github.com/user-attachments/assets/ca8e95bb-ab89-4f3f-9a76-1e87c227151f" />
+
+10/25/26
+Task for Sprint 2 - Clearing the board once someone wins. 
+My plan is to create a button that will reset the board. This will likely change to where the board automatically resets once the last pixel is clicked. 
