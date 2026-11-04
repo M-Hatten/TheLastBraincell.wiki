@@ -26,3 +26,14 @@ Python functions including Flask
 10/25/26
 Task for Sprint 2 - Clearing the board once someone wins. 
 My plan is to create a button that will reset the board. This will likely change to where the board automatically resets once the last pixel is clicked. 
+
+Update: The new plan. The board will now reset a few seconds after all the pixels in the board were clicked. Also, there is a counter that keeps tracked of how many pixels were clicked, however, this might change and possibly be removed entirely in the final retrospective. 
+
+<img width="726" height="540" alt="image" src="https://github.com/user-attachments/assets/d98ab135-463f-422f-a8a8-d4369dfb4c29" />
+
+Also, some things were changed to account for the clicking counter. 
+<img width="771" height="345" alt="image" src="https://github.com/user-attachments/assets/ab36528e-9e23-4505-b515-16722112f926" />
+
+
+11/4/26
+Task for Sprint 3 - 
