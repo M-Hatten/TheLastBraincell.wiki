@@ -1,4 +1,4 @@
-Alyssa Moore. 
+By Alyssa Moore. 
 
 Task for Sprint 1 - Create the actual board
 10/23/26
@@ -36,4 +36,4 @@ Also, some things were changed to account for the clicking counter.
 
 
 11/4/26
-Task for Sprint 3 - 
+Task for Sprint 3 - Display if you win or lose. 
