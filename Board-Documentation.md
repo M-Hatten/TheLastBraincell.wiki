@@ -37,3 +37,12 @@ Also, some things were changed to account for the clicking counter.
 
 11/4/26
 Task for Sprint 3 - Display if you win or lose. 
+The last thing needed for was to display "You win!" or "You lose!" depending on who clicks on the last pixel. For this I had to use Claude AI to figure out how to do this. What it did was completely rework the code to make it include the display.
+
+<img width="806" height="868" alt="image" src="https://github.com/user-attachments/assets/c18eece6-80b4-4979-80f7-2505a348e0d0" />
+
+The python functions were reworked too.
+<img width="717" height="885" alt="image" src="https://github.com/user-attachments/assets/acd62cc2-2a48-4956-a163-b5b844acb99e" />
+
+
+After that, I needed to get help from my groupmate, Sean, since he was understood more about fastapi. He translated some stuff over and got it to work. 
