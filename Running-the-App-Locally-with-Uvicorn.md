@@ -35,5 +35,5 @@ Whenever you open the http link on your machine, you should see that a new user 
 
 
 
-
+There's a DEBUG field in the main.py program that, when set to True, removes the input delay that users are given after they click a pixel. Use that if you want to test the app working in a reasonable time.
 
