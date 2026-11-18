@@ -1,4 +1,4 @@
-#1. Elastic IP
+# 1. Elastic IP
 
 Check whether you already finished this before allocating a new one (unassociated Elastic IPs incur a charge, and since Feb 2024 AWS charges for all public IPv4 addresses anyway).
 
@@ -6,7 +6,7 @@ Check: EC2 console → Instances → select your instance. If the Elastic IP fie
 If not: Elastic IPs → Allocate Elastic IP address → Allocate. Then select it → Actions → Associate Elastic IP address → pick your instance → Associate.
 Afterward, use the new address everywhere. Associating replaces the old auto-assigned public IP, so the one you’ve been testing with will stop working.
 
-#2. HTTPS/WSS 
+# 2. HTTPS/WSS 
 
 You will need a domain. It won’t issue certs for a bare IP. A cheap domain (or a free subdomain from something like DuckDNS) pointed at your Elastic IP works. This is another reason to do the Elastic IP first.
 
@@ -24,7 +24,7 @@ sudo systemctl enable --now caddy (or reload after editing the Caddyfile).
 Once https://yourdomain.com works, including the WebSocket, close port 8000 in the security group.
 Change the service to bind locally so the app can’t be reached directly even if the group is misconfigured: --host 127.0.0.1 in ExecStart, then sudo systemctl daemon-reload && sudo systemctl restart gameboard.
 
-#2.a: Install Caddy
+# 2.a: Install Caddy
 
 Caddy isn’t in the default Amazon Linux repos, so use the static binary. Check your architecture first:
 
@@ -41,7 +41,7 @@ sudo useradd --system --gid caddy --create-home --home-dir /var/lib/caddy \
   --shell /usr/sbin/nologin caddy
 sudo mkdir -p /etc/caddy
 
-#2.b: Caddyfile
+# 2.b: Caddyfile
 bash
 sudo tee /etc/caddy/Caddyfile >/dev/null <<'EOF'
 yourhost.example.com {
@@ -51,7 +51,7 @@ EOF
 
 Replace the hostname. Caddy upgrades WebSocket connections automatically, so /ws needs no special config.
 
-#2.c: systemd unit
+# 2.c: systemd unit
 bash
 sudo tee /etc/systemd/system/caddy.service >/dev/null <<'EOF'
 [Unit]
