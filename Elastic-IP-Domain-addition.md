@@ -28,52 +28,57 @@ Change the service to bind locally so the app can’t be reached directly even i
 
 Caddy isn’t in the default Amazon Linux repos, so use the static binary. Check your architecture first:
 
-bash
-uname -m   # x86_64 → amd64, aarch64 → arm64
-bash
-sudo curl -L -o /usr/local/bin/caddy \
-  "https://caddyserver.com/api/download?os=linux&arch=amd64"   # use arm64 if aarch64
-sudo chmod +x /usr/local/bin/caddy
-caddy version
+bash:
 
-sudo groupadd --system caddy
-sudo useradd --system --gid caddy --create-home --home-dir /var/lib/caddy \
-  --shell /usr/sbin/nologin caddy
-sudo mkdir -p /etc/caddy
+>uname -m   # x86_64 → amd64, aarch64 → arm64
+
+bash:
+
+>sudo curl -L -o /usr/local/bin/caddy \
+>  "https://caddyserver.com/api/download?os=linux&arch=amd64"   # use arm64 if aarch64
+>sudo chmod +x /usr/local/bin/caddy
+>caddy version
+>
+>sudo groupadd --system caddy
+>sudo useradd --system --gid caddy --create-home --home-dir /var/lib/caddy \
+>  --shell /usr/sbin/nologin caddy
+>sudo mkdir -p /etc/caddy
 
 # 2.b: Caddyfile
-bash
-sudo tee /etc/caddy/Caddyfile >/dev/null <<'EOF'
-yourhost.example.com {
-    reverse_proxy 127.0.0.1:8000
-}
-EOF
+bash:
+
+>sudo tee /etc/caddy/Caddyfile >/dev/null <<'EOF'
+>yourhost.example.com {
+>    reverse_proxy 127.0.0.1:8000
+>}
+>EOF
 
 Replace the hostname. Caddy upgrades WebSocket connections automatically, so /ws needs no special config.
 
 # 2.c: systemd unit
-bash
-sudo tee /etc/systemd/system/caddy.service >/dev/null <<'EOF'
-[Unit]
-Description=Caddy
-After=network-online.target
-Wants=network-online.target
+bash:
 
-[Service]
-User=caddy
-Group=caddy
-ExecStart=/usr/local/bin/caddy run --environ --config /etc/caddy/Caddyfile
-ExecReload=/usr/local/bin/caddy reload --config /etc/caddy/Caddyfile --force
-AmbientCapabilities=CAP_NET_BIND_SERVICE
-Restart=on-failure
-LimitNOFILE=1048576
-
-[Install]
-WantedBy=multi-user.target
-EOF
-
-sudo systemctl daemon-reload
-sudo systemctl enable --now caddy
-sudo journalctl -u caddy -f
+>sudo tee /etc/systemd/system/caddy.service >/dev/null <<'EOF'
+>[Unit]
+>Description=Caddy
+>After=network-online.target
+>Wants=network-online.target
+>
+>[Service]
+>User=caddy
+>Group=caddy
+>ExecStart=/usr/local/bin/caddy run --environ --config /etc/caddy/Caddyfile
+>ExecReload=/usr/local/bin/caddy reload --config /etc/caddy/Caddyfile --force
+>AmbientCapabilities=CAP_NET_BIND_SERVICE
+>Restart=on-failure
+>LimitNOFILE=1048576
+>
+>[Install]
+>WantedBy=multi-user.target
+>EOF
+>
+>sudo systemctl daemon-reload
+>sudo systemctl enable --now caddy
+>sudo journalctl -u caddy -f
 
 In the logs you should see it obtain a certificate within a few seconds. If it fails, the usual causes are DNS not pointing at the instance yet, or port 80/443 not open in the security group.
